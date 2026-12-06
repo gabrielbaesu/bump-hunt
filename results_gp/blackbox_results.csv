@@ -1,0 +1,11 @@
+hist_id,Z_max,window_mass_min,window_mass_max,signal
+blackbox_001,2.28,371.3,398.2,0
+blackbox_002,3.17,639.2,671.9,1
+blackbox_003,6.17,735.3,752.2,1
+blackbox_004,6.28,862.6,879.7,1
+blackbox_005,1.77,2603.6,2703.5,0
+blackbox_006,3.16,547.0,564.9,1
+blackbox_007,2.56,620.0,630.3,0
+blackbox_008,2.12,696.0,788.3,0
+blackbox_009,3.33,1350.7,1380.8,1
+blackbox_010,2.26,475.5,495.1,0

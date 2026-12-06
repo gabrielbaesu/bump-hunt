@@ -1,0 +1,10 @@
+# Python generated files
+__pycache__/
+*.pyc
+
+# External generator (separate repository, not included here)
+Bump_Generation-main/
+
+# System files
+.DS_Store
+Thumbs.db

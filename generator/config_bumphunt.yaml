@@ -1,0 +1,55 @@
+# =============================================================================
+# Config of the Bump_Generation generator tuned on the Bump Hunt Challenge.
+# It does NOT replace Bump_Generation-main/config.yaml (which stays intact):
+# generate_dataset.py reads this file and overrides only folders, seed,
+# numbers of histograms, fraction with signal and Z range from the command line.
+#
+# Choices (compared with download/training.csv and black_box.csv):
+#   - number of bins 30-197 in the challenge      -> nbins [30, 200]
+#   - mass 58-3852 GeV                             -> x [50, 4000]
+#   - maximum count per histogram 200-4400         -> y_max [200, 4500]
+#   - minimum count per histogram 11-47            -> y_min [10, 50]
+#   - the minimum is already >= 10, so no "rescale_minimum" (0 = off)
+#   - Gaussian signal 1 bin wide (sigma): FWHM ~2.4 bins, i.e. "2-3 bins"
+#     as the challenge README says
+#   - half of the histograms with signal, injected Z 4-6 as in the challenge
+# =============================================================================
+functions:
+  output_dir: output/functions
+  seed: 42
+  number_of_samples: 110
+  background_functions:
+  - exponential
+  - linear
+  - one_over_x
+  - one_over_x_squared
+  - one_over_x_cubed
+  - one_over_x_to_4th
+  - one_over_x_to_nth
+  - parabola_half
+  - ln_negative
+  - cos_quarter
+  - cosh_half
+  ranges:
+    nbins: [30, 200]
+    x: [50, 4000]
+    y_min: [10, 50]
+    y_max: [200, 4500]
+  rescale_minimum: 0
+
+generate:
+  input_paths: [output/functions]
+  output_dir: output/generated
+  seed: 1
+  pool: 4
+  number_of_samples: 220
+  percent_with_signal: 0.5
+  z_range: [4, 6]
+  edge: [0, 1]
+  inject_at_bin_center: false
+  injected_signal:
+    function: gaussian
+    width: 1.0
+  hypothesis_signal:
+    function: gaussian
+    width: 1.0
